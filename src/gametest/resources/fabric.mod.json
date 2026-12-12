@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "id": "landlord-test",
+  "version": "1.0.0",
+  "name": "Landlord · Server GameTests",
+  "environment": "server",
+  "mixins": ["landlord-workshop.mixins.json"],
+  "entrypoints": {
+    "fabric-gametest": ["dev.rivervalley.landlord.ServerTests"]
+  },
+  "depends": { "landlord": "*" }
+}

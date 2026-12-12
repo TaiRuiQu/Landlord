@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "landlord:block/waterwheel"
+    },
+    "facing=east": {
+      "model": "landlord:block/waterwheel",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "landlord:block/waterwheel",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "landlord:block/waterwheel",
+      "y": 270
+    }
+  }
+}

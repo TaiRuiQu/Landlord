@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "landlord:block/seeder"
+    },
+    "facing=east": {
+      "model": "landlord:block/seeder",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "landlord:block/seeder",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "landlord:block/seeder",
+      "y": 270
+    }
+  }
+}

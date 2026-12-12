@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "landlord:block/camp"
+    },
+    "facing=east": {
+      "model": "landlord:block/camp",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "landlord:block/camp",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "landlord:block/camp",
+      "y": 270
+    }
+  }
+}

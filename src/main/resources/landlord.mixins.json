@@ -1,0 +1,28 @@
+{
+  "required": true,
+  "package": "dev.rivervalley.landlord.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "mixins": [
+    "CraftingMixin",
+    "CrafterMixin",
+    "BlockItemMixin",
+    "HopperMixin",
+    "ChestMixin",
+    "ContainerAccessMixin",
+    "MobileAccessMixin",
+    "MinecartMixin",
+    "PistonMixin",
+    "ExplosionMixin",
+    "GrowthMixin",
+    "FarmlandMixin",
+    "FireMixin",
+    "FluidMixin",
+    "BucketMixin",
+    "ActorMixin",
+    "ContestantMixin",
+    "FoodMixin",
+    "MobMixin",
+    "PickupMixin"
+  ],
+  "injectors": { "defaultRequire": 1 }
+}

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "GDG",
+    "ALA",
+    "IBI"
+  ],
+  "key": {
+    "G": "minecraft:glass",
+    "D": "minecraft:diamond",
+    "A": "minecraft:gold_ingot",
+    "L": "minecraft:lodestone",
+    "I": "minecraft:iron_block",
+    "B": "minecraft:blaze_powder"
+  },
+  "result": {
+    "id": "landlord:monument"
+  }
+}

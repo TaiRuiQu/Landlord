@@ -1,0 +1,55 @@
+# Builds, generated distributions and machine-specific caches
+.gradle/
+.gradle-home/
+.dev/
+build/
+dist/
+out/
+__pycache__/
+*.py[cod]
+.venv/
+node_modules/
+
+# Game instances, local saves and server data
+run/
+logs/
+.minecraft/
+landlord-atlas/
+saves/
+world/
+world_nether/
+world_the_end/
+playerdata/
+crash-reports/
+server.properties
+usercache.json
+ops.json
+whitelist.json
+banned-*.json
+*.log
+*.hprof
+hs_err_pid*
+replay_pid*
+
+# Local media sources, configuration and credentials
+/tools/recordings/
+*.wav
+*.jks
+*.keystore
+*.p12
+*.pem
+*.key
+*.env
+.env.*
+local.properties
+*.local.properties
+
+# Editor and OS state
+.idea/
+.vscode/
+.settings/
+.project
+.classpath
+*.iml
+.DS_Store
+Thumbs.db

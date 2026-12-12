@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "landlord:shaft",
+    "landlord:waterwheel",
+    "landlord:windmill",
+    "landlord:farm",
+    "landlord:seeder",
+    "landlord:packer",
+    "landlord:lab",
+    "landlord:camp",
+    "landlord:market",
+    "landlord:forester"
+  ]
+}

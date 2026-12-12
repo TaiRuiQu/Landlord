@@ -1,0 +1,157 @@
+plugins {
+    id 'net.fabricmc.fabric-loom' version "${loom_version}"
+}
+
+version = "${mod_version}+mc${minecraft_version}"
+group = 'dev.rivervalley'
+
+repositories { mavenCentral() }
+
+loom {
+    splitEnvironmentSourceSets()
+    mods {
+        landlord {
+            sourceSet sourceSets.main
+            sourceSet sourceSets.client
+        }
+    }
+}
+
+fabricApi {
+    configureTests {
+        createSourceSet = true
+        modId = "landlord-test"
+        enableGameTests = true
+        enableClientGameTests = false
+    }
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${minecraft_version}"
+    implementation "net.fabricmc:fabric-loader:${loader_version}"
+    implementation "net.fabricmc.fabric-api:fabric-api:${fabric_api_version}"
+    testImplementation platform("org.junit:junit-bom:5.13.4")
+    testImplementation "org.junit.jupiter:junit-jupiter"
+    testRuntimeOnly "org.junit.platform:junit-platform-launcher"
+}
+
+// Event-record tests only. No client or graphics context is started.
+sourceSets.test.compileClasspath += sourceSets.client.output + sourceSets.client.compileClasspath
+sourceSets.test.runtimeClasspath += sourceSets.client.output + sourceSets.client.runtimeClasspath
+
+processResources {
+    inputs.property 'version', project.version
+    filesMatching('fabric.mod.json') { expand version: project.version }
+}
+
+// Keep the terms for source code and bundled game assets together in both artifacts.
+tasks.withType(Jar).configureEach {
+    from('LICENSE', 'ASSETS.md')
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.release = 25
+    options.encoding = 'UTF-8'
+}
+
+java {
+    withSourcesJar()
+    sourceCompatibility = JavaVersion.VERSION_25
+    targetCompatibility = JavaVersion.VERSION_25
+}
+
+tasks.register('packValley', JavaExec) {
+    group = 'distribution'
+    description = 'Inspect, illustrate and package a generated starter save from build/map-workshop.'
+    dependsOn testClasses
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'dev.rivervalley.landlord.map.WorldExport'
+    systemProperty 'java.awt.headless', 'true'
+    if (providers.gradleProperty('workshop').isPresent()) {
+        args providers.gradleProperty('workshop').get()
+    }
+}
+
+tasks.register('checkPanels', JavaExec) {
+    group = 'verification'
+    description = 'Lay out captured trial server pages at multiple GUI scales, without running a client.'
+    dependsOn testClasses
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'dev.rivervalley.landlord.ui.TrialLayoutCheck'
+    systemProperty 'java.awt.headless', 'true'
+    if (providers.gradleProperty('workshop').isPresent()) args providers.gradleProperty('workshop').get()
+}
+
+test {
+    useJUnitPlatform()
+    systemProperty 'java.awt.headless', 'true'
+    testLogging { events 'passed', 'failed', 'skipped' }
+}
+
+// Test the distributable itself while keeping test helpers outside the published mod.
+if (providers.gradleProperty('verifyJar').isPresent()) {
+    def packed = tasks.named('jar', Jar).flatMap { it.archiveFile }
+    def loose = sourceSets.main.output + sourceSets.client.output
+    tasks.named('runGameTest') {
+        dependsOn tasks.named('jar')
+        def original = project.files(classpath.from.toList())
+        setClasspath(project.files(packed) + (original - loose))
+        systemProperty 'landlord.packed', packed.get().asFile.absolutePath
+    }
+}
+
+// The optional map workshop uses a fresh, isolated headless world. No game installation,
+// client, or existing server world is opened. These classes live only in the GameTest source set.
+if (providers.gradleProperty('valleyMap').isPresent()) {
+    def stage = providers.gradleProperty('valleyMap').get()
+    if (!(stage in ['survey', 'terrain', 'relief', 'build', 'verify', 'trial', 'verifyTrial', 'verifyReloadTrial'])) throw new GradleException('Unknown valleyMap mode')
+    def worldName = stage in ['trial','verifyTrial','verifyReloadTrial'] ? 'RiverTrial' : 'RiverValley'
+    def workshop = layout.buildDirectory.dir("map-workshop/${UUID.randomUUID()}").get().asFile
+    def prior = null
+    def interrupted = providers.gradleProperty('interrupted').isPresent()
+    if (stage=='verifyReloadTrial') {
+        def id = providers.gradleProperty('workshop').getOrElse('')
+        if (!(id ==~ /[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}/)) throw new GradleException('Pass the verifyTrial UUID via -Pworkshop')
+        prior = layout.buildDirectory.dir("map-workshop/$id").get().asFile
+    }
+    def starter = layout.projectDirectory.file("dist/${worldName}-26.3.zip").asFile
+    def starterFiles = zipTree(starter)
+    tasks.named('runGameTest') {
+        args '--universe', workshop.absolutePath, '--world', worldName
+        systemProperty 'landlord.workshop', workshop.absolutePath
+        systemProperty 'landlord.stage', stage
+        systemProperty 'landlord.seed', providers.gradleProperty('valleySeed').getOrElse('2630915')
+        maxHeapSize = '3G'
+        doFirst {
+            if (!workshop.mkdirs()) throw new GradleException("Not a new workshop: $workshop")
+            logger.lifecycle("Landlord workshop → $workshop")
+            if (prior!=null) {
+                // Reload a private copy. Never reopen or change the original verification world.
+                def source = (interrupted ? prior.toPath().resolve('interrupted') : prior.toPath()).resolve(worldName)
+                def previous = source.resolve('data/landlord/season.json')
+                if (!prior.toPath().resolve('pages.json').toFile().isFile() || !previous.toFile().isFile()) {
+                    throw new GradleException('The supplied workshop has no completed trial')
+                }
+                def target = workshop.toPath().resolve(worldName)
+                java.nio.file.Files.walk(source).withCloseable { paths ->
+                    paths.forEach { path ->
+                        if (java.nio.file.Files.isSymbolicLink(path)) throw new GradleException('Unexpected link in trial')
+                        if (path.fileName.toString()=='session.lock') return
+                        def to = target.resolve(source.relativize(path))
+                        if (java.nio.file.Files.isDirectory(path)) java.nio.file.Files.createDirectories(to)
+                        else java.nio.file.Files.copy(path, to)
+                    }
+                }
+                java.nio.file.Files.copy(previous, workshop.toPath().resolve('before.json'))
+            } else if (stage.startsWith('verify')) {
+                if (!starter.isFile()) throw new GradleException("Starter world not found: $starter")
+                starterFiles.visit { entry ->
+                    if (entry.directory) return
+                    def to = workshop.toPath().resolve(entry.path).normalize()
+                    if (!to.startsWith(workshop.toPath().resolve(worldName))) throw new GradleException('Unexpected world entry')
+                    entry.copyTo(to.toFile())
+                }
+            }
+        }
+    }
+}

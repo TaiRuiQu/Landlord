@@ -1,0 +1,63 @@
+{
+  "tap": {
+    "subtitle": "subtitles.landlord.tap",
+    "sounds": [
+      "landlord:tap1",
+      "landlord:tap2"
+    ]
+  },
+  "leaf": {
+    "subtitle": "subtitles.landlord.leaf",
+    "sounds": [
+      "landlord:leaf"
+    ]
+  },
+  "atlas": {
+    "subtitle": "subtitles.landlord.atlas",
+    "sounds": [
+      "landlord:atlas"
+    ]
+  },
+  "pin": {
+    "subtitle": "subtitles.landlord.pin",
+    "sounds": [
+      "landlord:pin"
+    ]
+  },
+  "seal": {
+    "subtitle": "subtitles.landlord.seal",
+    "sounds": [
+      "landlord:seal"
+    ]
+  },
+  "blocked": {
+    "subtitle": "subtitles.landlord.blocked",
+    "sounds": [
+      "landlord:blocked"
+    ]
+  },
+  "trade": {
+    "subtitle": "subtitles.landlord.trade",
+    "sounds": [
+      "landlord:trade"
+    ]
+  },
+  "study": {
+    "subtitle": "subtitles.landlord.study",
+    "sounds": [
+      "landlord:study"
+    ]
+  },
+  "muster": {
+    "subtitle": "subtitles.landlord.muster",
+    "sounds": [
+      "landlord:muster"
+    ]
+  },
+  "banner": {
+    "subtitle": "subtitles.landlord.banner",
+    "sounds": [
+      "landlord:banner"
+    ]
+  }
+}

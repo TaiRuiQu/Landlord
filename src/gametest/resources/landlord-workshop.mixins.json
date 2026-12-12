@@ -1,0 +1,7 @@
+{
+  "required": true,
+  "package": "dev.rivervalley.landlord.workshop.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "mixins": ["WorkshopMixin"],
+  "injectors": { "defaultRequire": 1 }
+}

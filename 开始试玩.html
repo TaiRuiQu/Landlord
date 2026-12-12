@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; base-uri 'none'; form-action 'none'; object-src 'none'; connect-src 'none'">
+  <link rel="icon" href="docs/preview/crest.png">
+  <link rel="stylesheet" href="docs/guide.css">
+  <title>松风渡领主手册 · 河谷争矿</title>
+  <script defer src="docs/catalog.js"></script>
+  <script defer src="docs/guide.js"></script>
+</head>
+<body>
+<header>
+  <a class="identity" href="#start"><img width="34" height="34" src="docs/preview/crest.png" alt="">河谷争矿 <span> S1</span></a>
+  <nav aria-label="章节">
+    <a href="#start">入谷</a><a href="#book">领地</a><a href="#atlas">舆图</a><a href="#content">图鉴</a><a href="#listen">音效</a>
+  </nav>
+</header>
+<main>
+<section id="start">
+  <div class="hero">
+    <p class="eyebrow">LANDLORD　/　第一赛季</p>
+    <h1>松风渡<span>领主手册</span></h1>
+    <p>沿河立碑，接通水车。<br>用第一箱面包，换邻国的铁。</p>
+  </div>
+  <div class="launch">
+    <div><strong>Java 26.3　·　Fabric</strong><p>整合包内有正式生存与双人试营两份存档</p></div>
+    <a class="button" href="https://github.com/TaiRuiQu/Landlord/releases/download/v0.2.0/Landlord-26.3.mrpack" download>取整合包　↓</a>
+    <a class="button light" href="https://github.com/TaiRuiQu/Landlord/releases/download/v0.2.0/landlord-0.2.0%2Bmc26.3.jar" download>取模组 JAR　↓</a>
+  </div>
+  <details>
+    <summary>安装、开服与存档位置</summary>
+    <div class="prose">
+      <p>用支持 .mrpack 的启动器导入新实例。首次需要网络。已经有 Fabric 环境时，也可直接用独立 JAR。</p>
+      <p>手动安装使用 Java 25、Minecraft Java 26.3 与 <a href="https://fabricmc.net/use/installer/">Fabric Loader 0.20.1</a>。把 Landlord 和 <a href="https://modrinth.com/mod/fabric-api/version/0.169.0%2B26.3">Fabric API 0.169.0+26.3</a> 一起放进 <code>mods</code>，客户端和服务端各装一份。</p>
+      <p>单人将需要的世界解压到实例的 <code>saves</code>。例如 <code>saves/RiverTrial/level.dat</code>。多人使用 <a href="https://fabricmc.net/use/server/">Fabric 服务端</a>，停服后把新世界解压到服务端根目录，将 <code>level-name</code> 改成 RiverTrial 或 RiverValley。备份已有世界，避免同名覆盖。</p>
+      <p><a href="docs/安装与验收.md">管理员手册</a>　·　<a href="docs/玩家手册.md">玩家手册</a>　·　<a href="https://github.com/TaiRuiQu/Landlord/releases/download/v0.2.0/SHA256SUMS.txt">校验值</a></p>
+      <p>手动下载存档　·　<a id="RiverTrial" href="https://github.com/TaiRuiQu/Landlord/releases/download/v0.2.0/RiverTrial-26.3.zip">双人试营</a>　·　<a id="RiverValley" href="https://github.com/TaiRuiQu/Landlord/releases/download/v0.2.0/RiverValley-26.3.zip">正式生存</a></p>
+    </div>
+  </details>
+  <div class="keys">
+    <div><kbd>K</kbd> 领地账本 <span>/ll</span></div>
+    <div><kbd>M</kbd> 河谷舆图 <span>/ll map</span></div>
+    <div><kbd>G</kbd> 战时指挥 <span>/ll war</span></div>
+  </div>
+</section>
+<section id="book">
+  <p class="eyebrow">01　/　领地账本</p>
+  <h2>从哪一步开始？</h2>
+  <div class="tabs" id="tour" aria-label="游玩路线"></div>
+  <div class="story">
+    <div>
+      <div id="chapter" aria-live="polite">
+        <h3>青穗庄与赤枫庄</h3><p>打开双人试营，按 K 接手庄园。单人也能先玩经营。</p>
+        <p><a href="https://github.com/TaiRuiQu/Landlord/releases/download/v0.2.0/RiverTrial-26.3.zip">取双人试营存档</a></p>
+      </div>
+      <div id="frames" class="tabs small" aria-label="切换示意图"></div>
+    </div>
+    <figure><a id="shot-link" href="docs/preview/trial-arrival.png" target="_blank" rel="noopener"><img id="shot" src="docs/preview/trial-arrival.png" alt="试营选庄页面"></a>
+      <figcaption>点击看原图　·　离线绘制的界面与模型示意，游戏字体和光照以实机为准</figcaption>
+    </figure>
+  </div>
+</section>
+<section id="atlas">
+  <p class="eyebrow">02　/　北向上　·　种子 2630915</p>
+  <h2>松风渡与五座矿场</h2>
+  <p>从国碑到矿道　·　<a href="docs/preview/frontier.png" target="_blank" rel="noopener">5×5 国界示意 ↗</a>　<a href="docs/preview/gallery.png" target="_blank" rel="noopener">赤铜矿剖面 ↗</a></p>
+  <div class="atlas">
+    <div>
+      <div class="places" id="places" aria-label="地点索引"></div>
+      <div id="place" aria-live="polite"></div>
+    </div>
+    <figure><a href="https://github.com/TaiRuiQu/Landlord/releases/download/v0.2.0/Songfeng-Atlas.png" target="_blank" rel="noopener"><img src="docs/preview/songfeng-atlas-854.png" loading="lazy" alt="松风渡地形及青溪、山城、驿道、松岭、赤铜五矿的坐标与权益"></a>
+      <figcaption><a href="https://github.com/TaiRuiQu/Landlord/releases/download/v0.2.0/Songfeng-Atlas.png" download>保存高清地图　↗</a>　·　游戏内按 M，左键拖动，右键设路标，滚轮缩放</figcaption>
+    </figure>
+  </div>
+</section>
+<section id="content">
+  <p class="eyebrow">03　/　工坊图鉴</p>
+  <h2>查用料，排研究</h2>
+  <div class="filters">
+    <div id="sections" class="tabs" aria-label="图鉴分类"></div>
+    <label for="search" class="sr">查编号、名称、原料或效果</label>
+    <input type="search" id="search" placeholder="查编号、名称或原料" autocomplete="off" maxlength="70">
+  </div>
+  <div class="directory">
+    <div id="options" aria-label="图鉴目录"></div>
+    <article id="entry" aria-live="polite"></article>
+  </div>
+  <noscript>请查看 <a href="CATALOG.md">完整内容目录</a>。启用本地脚本可点选各项和计算研究路径。</noscript>
+</section>
+<section id="listen">
+  <p class="eyebrow">04　/　渡口听音</p>
+  <h2>从木扣到集结鼓</h2>
+  <div class="sound">
+    <div><p>逐个试听模组里的音效。点按时会随机播放两种木扣声之一。音效取自本项目制作的 ElevenLabs 素材，已剪辑、混音和调整响度。</p>
+      <audio id="audio" controls preload="none" src="docs/preview/foley.mp3">请打开 <a href="docs/preview/foley.mp3">整段试听</a>。</audio>
+      <p id="now" aria-live="polite">整段试听　·　MP3</p>
+    </div>
+    <div class="samples" id="samples" aria-label="试听单个音效"></div>
+  </div>
+</section>
+</main>
+<footer><span>河谷争矿　/　Landlord 0.2.0</span><a href="GAME_DESIGN.md">赛季规则</a><a href="CATALOG.md">完整目录</a><a href="PLAYTEST.md">试玩算例</a><a href="#start">回到开头 ↑</a></footer>
+</body>
+</html>

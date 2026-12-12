@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "landlord:block/steam"
+    },
+    "facing=east": {
+      "model": "landlord:block/steam",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "landlord:block/steam",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "landlord:block/steam",
+      "y": 270
+    }
+  }
+}

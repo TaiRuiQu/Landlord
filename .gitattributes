@@ -1,0 +1,12 @@
+* text=auto eol=lf
+*.bat text eol=crlf
+gradlew text eol=lf
+*.png binary
+*.ogg binary
+*.mp3 binary
+*.relief binary
+*.jar binary
+*.zip binary
+*.mrpack binary
+docs/catalog.js linguist-generated=true
+docs/preview/** linguist-generated=true

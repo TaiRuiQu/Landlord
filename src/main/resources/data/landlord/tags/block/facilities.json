@@ -1,0 +1,24 @@
+{
+  "values": [
+    "landlord:monument",
+    "landlord:shaft",
+    "landlord:waterwheel",
+    "landlord:windmill",
+    "landlord:farm",
+    "landlord:harvester",
+    "landlord:seeder",
+    "landlord:oven",
+    "landlord:packer",
+    "landlord:lab",
+    "landlord:marker",
+    "landlord:camp",
+    "landlord:market",
+    "landlord:miner",
+    "landlord:forester",
+    "landlord:steam",
+    "landlord:generator",
+    "landlord:cable",
+    "landlord:motor",
+    "landlord:sorter"
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "landlord",
+  "version": "${version}",
+  "name": "Landlord · 河谷争矿",
+  "icon": "assets/landlord/icon.png",
+  "description": "立碑建国，经营工坊，与邻国贸易或争夺矿场。第一赛季。",
+  "authors": ["TaiRuiQu and contributors"],
+  "contact": {
+    "homepage": "https://github.com/TaiRuiQu/Landlord",
+    "sources": "https://github.com/TaiRuiQu/Landlord",
+    "issues": "https://github.com/TaiRuiQu/Landlord/issues"
+  },
+  "license": "MIT (code only, see ASSETS.md)",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["dev.rivervalley.landlord.Landlord"],
+    "client": ["dev.rivervalley.landlord.client.LandlordClient"]
+  },
+  "mixins": ["landlord.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "26.3",
+    "java": ">=25",
+    "fabric-api": ">=0.169.0"
+  }
+}

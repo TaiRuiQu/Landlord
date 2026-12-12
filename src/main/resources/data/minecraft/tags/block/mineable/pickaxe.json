@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "landlord:harvester",
+    "landlord:oven",
+    "landlord:marker",
+    "landlord:miner",
+    "landlord:steam",
+    "landlord:generator",
+    "landlord:cable",
+    "landlord:motor",
+    "landlord:sorter"
+  ]
+}
